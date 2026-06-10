@@ -3,11 +3,9 @@
   "build": {
     "builder": "NIXPACKS",
     "nixpacksPlan": {
-      "providers": {
-        "php": {
-          "phpVersion": "8.2"
-        }
-      }
+      "providers": [
+        "php"
+      ]
     }
   }
 }
