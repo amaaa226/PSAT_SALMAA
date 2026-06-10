@@ -2,15 +2,14 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\User;
+use App\Models\CalonMahasiswa; 
+use Illuminate\Http\Request;
 
 class AdminController extends Controller
 {
     public function admin()
     {
-        $data_maba = User::with('pembayaran')
-            ->where('role', 'maba')
-            ->get();
+        $data_maba = CalonMahasiswa::all();
 
         return view('admin.laporan', compact('data_maba'));
     }

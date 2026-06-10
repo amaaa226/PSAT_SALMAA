@@ -17,13 +17,15 @@ class CreateCalonMahasiswasTable extends Migration
             $table->id();
             $table->string('NIK');
             $table->string('nama_lengkap');
-            $table->string('alamat');
-            $table->string('jenis_kelamin');
-            $table->string('agama');
-            $table->string('tempat_lahir');
-            $table->string('tanggal_lahir');
-            $table->string('no_hp');
-            $table->string('lulusan_tahun');
+
+            $table->string('alamat')->nullable();
+            $table->string('jenis_kelamin')->nullable();
+            $table->string('agama')->nullable();
+            $table->string('tempat_lahir')->nullable();
+            $table->string('tanggal_lahir')->nullable();
+            $table->string('no_hp')->nullable();
+            $table->string('lulusan_tahun')->nullable();
+
             $table->timestamps();
 
         });

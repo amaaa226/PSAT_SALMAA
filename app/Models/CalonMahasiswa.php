@@ -3,20 +3,18 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
+// 1. IMPORT CLASS AUTHENTICATABLE DI BAWAH INI
+use Illuminate\Foundation\Auth\User as Authenticatable;
 use App\Models\ProgramStudi;
 
-class CalonMahasiswa extends Model
+// 2. UBAH 'extends Model' MENJADI 'extends Authenticatable'
+class CalonMahasiswa extends Authenticatable
 {
     use HasFactory;
 
-    public function programStudi()
-    {
-        return $this->hasMany(ProgramStudi::class);
-    }
-
+    protected $table = 'calon_mahasiswas'; 
     protected $fillable = [
-        'nik',
+        'NIK',
         'nama_lengkap',
         'alamat',
         'jenis_kelamin',
@@ -26,4 +24,9 @@ class CalonMahasiswa extends Model
         'no_hp',
         'lulusan_tahun',
     ];
+
+    public function programStudi()
+    {
+        return $this->hasMany(ProgramStudi::class);
+    }
 }
